@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Love Buble - Custom Font (usada pelo hub e pela v2) */
+@font-face {
+  font-display: swap;
+  font-family: "Love Buble";
+  src: url("/fonts/LoveBubleRegular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@layer utilities {
+  .font-love-buble {
+    font-family: "Love Buble", cursive;
+  }
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
