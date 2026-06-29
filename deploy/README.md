@@ -43,12 +43,10 @@ O projeto é **Next.js com `output: 'export'`** → `npm run build` gera `out/`
 com arquivos estáticos puros (`index.html`, `v0/index.html`, `v1/index.html`,
 `v2/index.html`). Nenhum Node em produção — o `serve` só entrega arquivos.
 
-> **Áudio e og-image:** a v2 referencia
-> `https://dignissima.savioomiodev.com.br/assets/dignissima/two_year_dating_anniversary_song.(m4a|ogg)`.
-> O `og-dignissima.png` já está versionado em `public/`. Os **arquivos de áudio
-> NÃO estão no repositório** (eram servidos por URL absoluta no servidor).
-> Copie os dois arquivos de áudio para `public/assets/dignissima/` **no celular**
-> (ou suba ao repo) antes do build, senão a música não toca.
+> **Áudio e og-image:** já estão **versionados no repositório**
+> (`public/assets/dignissima/two_year_dating_anniversary_song.(m4a|ogg)` e
+> `public/og-dignissima.png`). A v2 carrega o áudio por caminho relativo, então
+> funciona em qualquer domínio. Nada a copiar manualmente.
 
 ---
 
@@ -61,23 +59,23 @@ cd ~
 git clone https://github.com/savioomio/sites-dignissima.git
 cd sites-dignissima
 npm install --legacy-peer-deps --ignore-scripts
-# (copie os áudios para public/assets/dignissima/ antes do build — ver nota acima)
 npm run build
-pm2 serve out 3001 --name dignissima --spa
+pm2 start "serve -s out -l 3001" --name dignissima
 pm2 save
 ```
 
 > O `serve.json` em `public/` (copiado para `out/`) define o cache dos assets.
-> Se usar o pacote `serve` em vez do `pm2 serve`, rode: `serve -s out -l 3001`.
+> Áudio/og/fotos já vêm versionados no repo — nada a copiar manualmente.
 
 ### 2. Subir o webhook (porta 3003)
 
 ```sh
 # crie o segredo (mesmo valor vai no GitHub)
-openssl rand -hex 32 > ~/.webhook-secret-dignissima
+head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > ~/.webhook-secret-dignissima
+chmod 600 ~/.webhook-secret-dignissima
 
 export WEBHOOK_SECRET="$(cat ~/.webhook-secret-dignissima)"
-pm2 start ~/sites-dignissima/deploy/webhook-server.cjs --name dignissima-webhook
+pm2 start ~/sites-dignissima/deploy/webhook-server.cjs --name dignissima-webhook --update-env
 pm2 save
 ```
 

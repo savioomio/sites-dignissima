@@ -36,6 +36,8 @@ Automático por webhook no servidor caseiro. Veja [`deploy/README.md`](deploy/RE
 - 79 fotos em `public/assets/dignissima/1.webp … 79.webp`.
 - Fonte "Love Buble" em `public/fonts/LoveBubleRegular.woff2`.
 - og-image em `public/og-dignissima.png`.
-- **Áudio NÃO versionado**: a v2 carrega
-  `…/assets/dignissima/two_year_dating_anniversary_song.(m4a|ogg)` por URL.
-  Coloque os arquivos no servidor (ou no repo) — ver `deploy/README.md`.
+- Áudio versionado em `public/assets/dignissima/two_year_dating_anniversary_song.(m4a|ogg)`,
+  carregado pela v2 por caminho relativo.
+
+> Site **privado / não indexado**: todas as páginas têm `noindex, nofollow` e o
+> `robots.txt` bloqueia tudo (`Disallow: /`). Não há sitemap.

@@ -5,24 +5,10 @@ const SITE_URL = "https://dignissima.savioomiodev.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Digníssima — versões do site de aniversário",
-  description:
-    "Hub das versões do site de aniversário de namoro. v0, v1 e v2.",
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    title: "Digníssima — versões do site de aniversário",
-    description:
-      "Hub das versões do site de aniversário de namoro. v0, v1 e v2.",
-    images: ["/og-dignissima.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Digníssima — versões do site de aniversário",
-    description:
-      "Hub das versões do site de aniversário de namoro. v0, v1 e v2.",
-    images: ["/og-dignissima.png"],
-  },
+  title: "Digníssima",
+  description: "Um cantinho nosso.",
+  // Site privado: não indexar em nenhuma página.
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
@@ -32,7 +18,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      {/* suppressHydrationWarning: extensões de navegador (ex.: ColorZilla
+          injeta cz-shortcut-listen) alteram o <body> antes do React hidratar.
+          É ruído só de dev; não afeta o export estático em produção. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

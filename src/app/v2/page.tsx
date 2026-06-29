@@ -7,8 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import InfiniteGallery from '@/components/InfiniteGallery';
 import '@/components/RenewButton.css';
 
-const SITE_URL = 'https://dignissima.savioomiodev.com.br';
-const AUDIO_BASE = `${SITE_URL}/assets/dignissima/two_year_dating_anniversary_song`;
+// Caminho relativo (robusto: funciona em qualquer domínio e no dev).
+const AUDIO_BASE = '/assets/dignissima/two_year_dating_anniversary_song';
 
 const CustomContractIcon = ({ className }: { className?: string }) => (
   <svg
